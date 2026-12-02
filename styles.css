@@ -1,0 +1,129 @@
+:root {
+  --paper: #f3efe6;
+  --ink: #1c1915;
+  --muted: #5e584e;
+  --line: #d9d0c2;
+  --mark: #8a3412;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+::selection {
+  background: #e7d3c4;
+  color: var(--ink);
+}
+
+main {
+  width: min(40rem, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 12vh 0 4rem;
+}
+
+.kicker {
+  margin: 0 0 1.25rem;
+  color: var(--mark);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 6vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.lede {
+  margin: 1.5rem 0 0;
+  max-width: 38ch;
+  color: var(--muted);
+}
+
+.names {
+  list-style: none;
+  margin: 3rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.names li {
+  border-bottom: 1px solid var(--line);
+}
+
+.names a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 0;
+  color: inherit;
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 4vw, 2.15rem);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.names a:hover,
+.names a:focus-visible {
+  color: var(--mark);
+}
+
+.names a:focus-visible,
+.contact a:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 4px;
+}
+
+.here a::after {
+  content: "This name";
+  color: var(--mark);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact {
+  margin: 2.5rem 0 0;
+}
+
+.contact a {
+  color: var(--mark);
+  font-weight: 650;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 520px) {
+  main {
+    width: min(40rem, calc(100% - 2rem));
+    padding-top: 8vh;
+  }
+
+  .names a {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+}
